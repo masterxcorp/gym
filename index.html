@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="VANGUARD GYM - Centro de entrenamiento de alto rendimiento, musculación, cross-training y acondicionamiento físico. Abierto todos los días de 07:00 a 23:00 hrs.">
+    <title>VANGUARD GYM | Centro de Entrenamiento y Alto Rendimiento</title>
+
+    <!-- Google Fonts: Oswald (Títulos) e Inter (Cuerpo de texto) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5.3 CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+    <!-- Bootstrap Icons CDN -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Estilos Personalizados -->
+    <style>
+        :root {
+            --bg-primary: #0b0b0d;
+            --bg-secondary: #141417;
+            --bg-card: #1a1a1f;
+            --border-subtle: #2a2a32;
+            --text-primary: #f8f9fa;
+            --text-secondary: #adb5bd;
+            --accent-color: #a3e635; /* Verde limón vibrante */
+            --accent-hover: #84cc16;
+            --accent-text: #0b0b0d; /* Texto oscuro para alto contraste sobre verde limón */
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 76px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6, .font-heading {
+            font-family: 'Oswald', sans-serif;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        .text-lime {
+            color: var(--accent-color) !important;
+        }
+
+        .border-lime {
+            border-color: var(--accent-color) !important;
+        }
+
+        /* Barra superior informativa */
+        .top-status-bar {
+            background-color: #060608;
+            border-bottom: 1px solid var(--border-subtle);
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        /* Navbar */
+        .navbar-vanguard {
+            background-color: rgba(11, 11, 13, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-subtle);
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.75rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            color: var(--text-primary) !important;
+        }
+
+        .navbar-brand span {
+            color: var(--accent-color);
+        }
+
+        .nav-link {
+            color: var(--text-secondary) !important;
+            font-weight: 500;
+            font-size: 0.92rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 0.5rem 1rem !important;
+            transition: color 0.2s ease;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--accent-color) !important;
+        }
+
+        /* Botones */
+        .btn-accent {
+            background-color: var(--accent-color);
+            color: var(--accent-text);
+            font-family: 'Oswald', sans-serif;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            border: none;
+            border-radius: 4px;
+            padding: 0.65rem 1.5rem;
+            transition: all 0.25s ease;
+        }
+
+        .btn-accent:hover {
+            background-color: var(--accent-hover);
+            color: var(--accent-text);
+            transform: translateY(-1px);
+        }
+
+        .btn-outline-light-custom {
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            color: #ffffff;
+            font-family: 'Oswald', sans-serif;
+            font-weight: 500;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            border-radius: 4px;
+            padding: 0.65rem 1.5rem;
+            transition: all 0.25s ease;
+        }
+
+        .btn-outline-light-custom:hover {
+            background-color: var(--accent-color);
+            color: var(--accent-text);
+            border-color: var(--accent-color);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            position: relative;
+            min-height: 86vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(90deg, rgba(11, 11, 13, 0.95) 0%, rgba(11, 11, 13, 0.80) 55%, rgba(11, 11, 13, 0.55) 100%),
+                        url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1920&q=80') center center / cover no-repeat;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: rgba(163, 230, 53, 0.12);
+            border: 1px solid rgba(163, 230, 53, 0.45);
+            color: var(--accent-color);
+            padding: 0.4rem 0.9rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .hero-title {
+            font-size: clamp(2.6rem, 5.5vw, 4.5rem);
+            font-weight: 700;
+            line-height: 1.08;
+            margin-top: 1.25rem;
+            margin-bottom: 1.25rem;
+        }
+
+        /* Secciones Generales */
+        .section-padding {
+            padding: 5.5rem 0;
+        }
+
+        .bg-dark-alt {
+            background-color: var(--bg-secondary);
+        }
+
+        .section-subtitle {
+            color: var(--accent-color);
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 3.5vw, 2.75rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .divider-accent {
+            width: 60px;
+            height: 3px;
+            background-color: var(--accent-color);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Tarjetas y Áreas de Entrenamiento */
+        .card-vanguard {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 6px;
+            overflow: hidden;
+            height: 100%;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .card-vanguard:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-color);
+        }
+
+        .card-img-wrapper {
+            height: 230px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .card-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .card-vanguard:hover .card-img-wrapper img {
+            transform: scale(1.06);
+        }
+
+        /* Métricas */
+        .stat-box {
+            background-color: var(--bg-card);
+            border-left: 3px solid var(--accent-color);
+            padding: 1.25rem;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .stat-number {
+            font-family: 'Oswald', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            line-height: 1;
+        }
+
+        /* Bloque Sobrio de Horario General */
+        .schedule-banner {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-left: 4px solid var(--accent-color);
+            border-radius: 6px;
+        }
+
+        /* Planes y Precios */
+        .pricing-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 6px;
+            padding: 2.25rem 1.75rem;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            transition: border-color 0.3s ease;
+        }
+
+        .pricing-card.featured {
+            border: 2px solid var(--accent-color);
+            background: linear-gradient(180deg, rgba(163, 230, 53, 0.08) 0%, var(--bg-card) 40%);
+        }
+
+        .featured-ribbon {
+            position: absolute;
+            top: 0;
+            right: 1.5rem;
+            background-color: var(--accent-color);
+            color: var(--accent-text);
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 0.25rem 0.85rem;
+            border-radius: 0 0 4px 4px;
+        }
+
+        .price-amount {
+            font-family: 'Oswald', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        /* Entrenadores */
+        .coach-img {
+            width: 100%;
+            height: 310px;
+            object-fit: cover;
+            object-position: top center;
+        }
+
+        /* Formulario */
+        .form-control-vanguard, .form-select-vanguard {
+            background-color: #101013;
+            border: 1px solid var(--border-subtle);
+            color: var(--text-primary);
+            padding: 0.75rem 1rem;
+            border-radius: 4px;
+        }
+
+        .form-control-vanguard:focus, .form-select-vanguard:focus {
+            background-color: #101013;
+            border-color: var(--accent-color);
+            color: var(--text-primary);
+            box-shadow: 0 0 0 0.2rem rgba(163, 230, 53, 0.22);
+        }
+
+        .form-control-vanguard::placeholder {
+            color: #6c757d;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #060608;
+            border-top: 1px solid var(--border-subtle);
+            color: var(--text-secondary);
+        }
+
+        .footer-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .footer-link:hover {
+            color: var(--accent-color);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Barra Superior Informativa de Horario -->
+    <div class="top-status-bar py-2 d-none d-md-block">
+        <div class="container d-flex justify-content-between align-items-center">
+            <div class="d-flex align-items-center gap-4">
+                <span><i class="bi bi-clock text-lime me-1"></i> Horario de Atención General: <strong class="text-white">Lunes a Domingo de 07:00 a 23:00 hrs</strong></span>
+                <span><i class="bi bi-geo-alt text-lime me-1"></i> Av. Libertador 1450, Distrito Financiero</span>
+            </div>
+            <div class="text-secondary small">
+                <i class="bi bi-telephone text-lime me-1"></i> Inscripciones: <strong class="text-white">+56 2 2890 4410</strong>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navegación Principal Semántica -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-vanguard sticky-top" aria-label="Navegación principal">
+        <div class="container">
+            <a class="navbar-brand" href="#inicio">VANGUARD<span>GYM</span></a>
+            <button class="navbar-toggler border-secondary" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Alternar navegación">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+                    <li class="nav-item"><a class="nav-link" href="#nosotros">Instalaciones</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#equipamiento">Equipamiento</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#horario">Horario</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#planes">Membresías</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#entrenadores">Staff Técnico</a></li>
+                    <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+                        <a href="#contacto" class="btn btn-accent btn-sm px-3 py-2">Inscribirme Ahora</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Encabezado / Hero Section -->
+    <header id="inicio" class="hero-section">
+        <div class="container py-5">
+            <div class="row align-items-center">
+                <div class="col-lg-8 col-xl-7">
+                    <div class="hero-badge">
+                        <i class="bi bi-clock"></i>
+                        <span>Horario General • Lunes a Domingo de 07:00 a 23:00 hrs</span>
+                    </div>
+                    <h1 class="hero-title text-white">
+                        DISCIPLINA, FUERZA Y <span class="text-lime">RENDIMIENTO REAL</span>
+                    </h1>
+                    <p class="lead text-light opacity-75 mb-4 pe-lg-5">
+                        Un centro de entrenamiento diseñado para quienes buscan resultados medibles. Equipamiento olímpico calibrado, sala de musculación de élite y 16 horas diarias de acceso continuo.
+                    </p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="#planes" class="btn btn-accent btn-lg">Ver Planes de Membresía</a>
+                        <a href="#contacto" class="btn btn-outline-light-custom btn-lg">Contactar para Inscripción</a>
+                    </div>
+
+                    <!-- Indicadores rápidos en Hero -->
+                    <div class="row g-3 mt-5 pt-3 border-top border-secondary border-opacity-25">
+                        <div class="col-4">
+                            <div class="fw-bold font-heading fs-4 text-white">07:00 - 23:00</div>
+                            <small class="text-secondary text-uppercase">Lunes a Domingo</small>
+                        </div>
+                        <div class="col-4">
+                            <div class="fw-bold font-heading fs-4 text-white">1,800 m²</div>
+                            <small class="text-secondary text-uppercase">Sala de Entrenamiento</small>
+                        </div>
+                        <div class="col-4">
+                            <div class="fw-bold font-heading fs-4 text-white">100%</div>
+                            <small class="text-secondary text-uppercase">Staff Certificado</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenido Principal Semántico -->
+    <main>
+
+        <!-- Sección: Nosotros / Filosofía e Instalaciones -->
+        <section id="nosotros" class="section-padding">
+            <div class="container">
+                <div class="row align-items-center g-5">
+                    <div class="col-lg-6">
+                        <div class="position-relative">
+                            <img src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?auto=format&fit=crop&w=1000&q=80" 
+                                 alt="Sala principal de musculación y racks olímpicos en Vanguard Gym" 
+                                 class="img-fluid rounded border border-secondary border-opacity-50 shadow-lg"
+                                 style="width: 100%; height: 460px; object-fit: cover;">
+                            <div class="position-absolute bottom-0 start-0 bg-dark border border-secondary p-3 m-3 rounded shadow">
+                                <div class="d-flex align-items-center gap-3">
+                                    <i class="bi bi-shield-check fs-2 text-lime"></i>
+                                    <div>
+                                        <div class="font-heading fw-bold text-white">Equipamiento Grado Olímpico</div>
+                                        <small class="text-secondary">Barras calibradas, racks de potencia y biomecánica de élite</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <span class="section-subtitle">Nuestra Filosofía</span>
+                        <h2 class="section-title">Un Entorno Serio Para Entrenar Sin Distracciones</h2>
+                        <div class="divider-accent"></div>
+                        <p class="text-secondary mb-4">
+                            En <strong>VANGUARD GYM</strong> eliminamos lo superficial para centrarnos en lo que realmente produce progreso: metodología basada en evidencia, maquinaria biomecánica de precisión y un ambiente de respeto y enfoque absoluto.
+                        </p>
+                        <p class="text-secondary mb-4">
+                            Con nuestro horario extendido de <strong>07:00 a 23:00 horas de lunes a domingo</strong>, garantizamos disponibilidad real para ejecutivos, atletas y entusiastas del entrenamiento de fuerza antes o después de su jornada laboral.
+                        </p>
+
+                        <div class="row g-3 mt-2">
+                            <div class="col-sm-6">
+                                <div class="stat-box">
+                                    <div class="stat-number">16 HRS</div>
+                                    <div class="text-secondary small mt-1">De apertura diaria continua (07:00 a 23:00)</div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="stat-box">
+                                    <div class="stat-number">+85</div>
+                                    <div class="text-secondary small mt-1">Estaciones de peso libre y carga selectiva</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección: Equipamiento y Zonas de Sala -->
+        <section id="equipamiento" class="section-padding bg-dark-alt border-top border-bottom border-secondary border-opacity-25">
+            <div class="container">
+                <div class="text-center mx-auto mb-5">
+                    <span class="section-subtitle">Infraestructura de Élite</span>
+                    <h2 class="section-title">Zonas de Sala y Equipamiento</h2>
+                    <div class="divider-accent mx-auto"></div>
+                    <p class="text-secondary mx-auto" style="max-width: 650px;">
+                        Espacios independientes equipados con maquinaria profesional para hipertrofia, fuerza máxima, peso libre y acondicionamiento cardiovascular.
+                    </p>
+                </div>
+
+                <div class="row g-4">
+                    <!-- Zona 1 -->
+                    <div class="col-md-6 col-lg-3">
+                        <article class="card-vanguard">
+                            <div class="card-img-wrapper">
+                                <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=800&q=80" 
+                                     alt="Atleta entrenando en la zona de peso libre y racks olímpicos">
+                            </div>
+                            <div class="p-4">
+                                <h3 class="h5 text-white mb-2">Zona de Peso Libre</h3>
+                                <p class="text-secondary small mb-3">
+                                    Mancuernas de uretano hasta 60 kg, racks olímpicos de potencia, bancos ajustables de competición y barras calibradas.
+                                </p>
+                                <span class="text-lime small fw-semibold"><i class="bi bi-check2-circle me-1"></i>Incluido en membresía</span>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- Zona 2 -->
+                    <div class="col-md-6 col-lg-3">
+                        <article class="card-vanguard">
+                            <div class="card-img-wrapper">
+                                <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=800&q=80" 
+                                     alt="Plataformas de levantamiento y discos calibrados">
+                            </div>
+                            <div class="p-4">
+                                <h3 class="h5 text-white mb-2">Fuerza & Halterofilia</h3>
+                                <p class="text-secondary small mb-3">
+                                    Plataformas de absorción de impacto, discos bumper de competición, soportes de sentadilla y estaciones de peso muerto.
+                                </p>
+                                <span class="text-lime small fw-semibold"><i class="bi bi-check2-circle me-1"></i>Incluido en membresía</span>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- Zona 3 -->
+                    <div class="col-md-6 col-lg-3">
+                        <article class="card-vanguard">
+                            <div class="card-img-wrapper">
+                                <img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?auto=format&fit=crop&w=800&q=80" 
+                                     alt="Máquinas de musculación biomecánica y carga de discos">
+                            </div>
+                            <div class="p-4">
+                                <h3 class="h5 text-white mb-2">Musculación Biomecánica</h3>
+                                <p class="text-secondary small mb-3">
+                                    Máquinas de palanca convergente y carga de discos diseñadas para aislar cada grupo muscular con máxima seguridad articular.
+                                </p>
+                                <span class="text-lime small fw-semibold"><i class="bi bi-check2-circle me-1"></i>Incluido en membresía</span>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- Zona 4 -->
+                    <div class="col-md-6 col-lg-3">
+                        <article class="card-vanguard">
+                            <div class="card-img-wrapper">
+                                <img src="https://images.unsplash.com/photo-1538805060514-97d9cc17730c?auto=format&fit=crop&w=800&q=80" 
+                                     alt="Zona cardiovascular con cintas y ergómetros de alto rendimiento">
+                            </div>
+                            <div class="p-4">
+                                <h3 class="h5 text-white mb-2">Cardio & Resistencia</h3>
+                                <p class="text-secondary small mb-3">
+                                    Ergómetros Concept2, bicicletas de aire de resistencia progresiva, cintas curvas sin motor y escaladoras profesionales.
+                                </p>
+                                <span class="text-lime small fw-semibold"><i class="bi bi-check2-circle me-1"></i>Incluido en membresía</span>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección: Bloque Sobrio de Horario de Apertura y Atención General -->
+        <section id="horario" class="py-5">
+            <div class="container">
+                <aside class="schedule-banner p-4 p-md-5 shadow-sm" aria-label="Horario de atención general">
+                    <div class="row align-items-center g-4">
+                        <div class="col-lg-8">
+                            <span class="section-subtitle mb-1">Disponibilidad Continua</span>
+                            <h2 class="h3 text-white mb-2">Horario de Apertura y Atención General</h2>
+                            <p class="text-secondary mb-0">
+                                Nuestras instalaciones y recepción operan en jornada ininterrumpida para adaptarse a tu rutina diaria, incluyendo fines de semana y días festivos.
+                            </p>
+                        </div>
+                        <div class="col-lg-4 text-lg-end">
+                            <div class="d-inline-block text-start bg-dark border border-secondary border-opacity-50 rounded p-3 w-100">
+                                <div class="d-flex align-items-center gap-3">
+                                    <i class="bi bi-clock fs-1 text-lime"></i>
+                                    <div>
+                                        <div class="text-secondary small text-uppercase fw-semibold">Lunes a Domingo</div>
+                                        <div class="font-heading fs-3 fw-bold text-white lh-1 my-1">07:00 a 23:00 hrs</div>
+                                        <div class="text-lime small fw-medium">Acceso y atención continua</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- Sección: Planes y Membresías -->
+        <section id="planes" class="section-padding bg-dark-alt border-top border-bottom border-secondary border-opacity-25">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <span class="section-subtitle">Inversión en tu Rendimiento</span>
+                    <h2 class="section-title">Planes y Membresías</h2>
+                    <div class="divider-accent mx-auto"></div>
+                    <p class="text-secondary mx-auto" style="max-width: 600px;">
+                        Tarifas transparentes, sin cláusulas ocultas ni permanencias forzadas. Elige el plan que mejor se ajuste a tus objetivos físicos.
+                    </p>
+                </div>
+
+                <div class="row g-4 align-items-stretch">
+                    <!-- Plan 1: Esencial -->
+                    <div class="col-lg-4">
+                        <article class="pricing-card">
+                            <h3 class="h4 text-white mb-1">Plan Sala Esencial</h3>
+                            <p class="text-secondary small mb-4">Acceso completo a musculación, peso libre y cardio</p>
+                            <div class="mb-4">
+                                <span class="price-amount text-white">$39</span>
+                                <span class="text-secondary"> / mes</span>
+                            </div>
+                            <ul class="list-unstyled text-secondary d-flex flex-column gap-3 mb-5">
+                                <li><i class="bi bi-check-lg text-lime me-2"></i>Acceso Lunes a Domingo (07:00 - 23:00 hrs)</li>
+                                <li><i class="bi bi-check-lg text-lime me-2"></i>Uso ilimitado de peso libre, máquinas y cardio</li>
+                                <li><i class="bi bi-check-lg text-lime me-2"></i>Evaluación antropométrica inicial</li>
+                                <li><i class="bi bi-check-lg text-lime me-2"></i>Vestidores, duchas y casilleros diarios</li>
+                            </ul>
+                            <a href="#contacto" class="btn btn-outline-light-custom w-100 mt-auto" data-plan="Plan Sala Esencial ($39/mes)">Seleccionar Plan</a>
+                        </article>
+                    </div>
+
+                    <!-- Plan 2: Vanguard Pro (Destacado) -->
+                    <div class="col-lg-4">
+                        <article class="pricing-card featured">
+                            <div class="featured-ribbon">Más Elegido</div>
+                            <h3 class="h4 text-white mb-1">Plan Vanguard Pro</h3>
+                            <p class="text-secondary small mb-4">Entrenamiento planificado y control de progreso</p>
+                            <div class="mb-4">
+                                <span class="price-amount text-lime">$59</span>
+                                <span class="text-secondary"> / mes</span>
+                            </div>
+                            <ul class="list-unstyled text-light d-flex flex-column gap-3 mb-5">
+                                <li><i class="bi bi-check-lg text-lime me-2"></i>Acceso total 07:00 - 23:00 hrs todos los días</li>
+                                <li><i class="bi bi-check-lg text-lime me-2"></i>Planificación de rutina mensual personalizada</li>
+                                <li><i class="bi bi-check-lg text-lime me-2"></i>Control corporal por Bioimpedancia cada 30 días</li>
+                                <li><i class="bi bi-check-lg text-lime me-2"></i>Asesoría técnica prioritaria en sala</li>
+                                <li><i class="bi bi-check-lg text-lime me-2"></i>2 accesos de acompañante al mes</li>
+                            </ul>
+                            <a href="#contacto" class="btn btn-accent w-100 mt-auto" data-plan="Plan Vanguard Pro ($59/mes)">Inscribirme Ahora</a>
+                        </article>
+                    </div>
+
+                    <!-- Plan 3: Élite Coaching -->
+                    <div class="col-lg-4">
+                        <article class="pricing-card">
+                            <h3 class="h4 text-white mb-1">Plan Élite 1-a-1</h3>
+                            <p class="text-secondary small mb-4">Entrenamiento personalizado de alto rendimiento</p>
+                            <div class="mb-4">
+                                <span class="price-amount text-white">$115</span>
+                                <span class="text-secondary"> / mes</span>
+                            </div>
+                            <ul class="list-unstyled text-secondary d-flex flex-column gap-3 mb-5">
+                                <li><i class="bi bi-check-lg text-lime me-2"></i>Todo lo incluido en el Plan Vanguard Pro</li>
+                                <li><i class="bi bi-check-lg text-lime me-2"></i>8 sesiones mensuales con Entrenador Personal</li>
+                                <li><i class="bi bi-check-lg text-lime me-2"></i>Pauta nutricional adaptada a tus objetivos</li>
+                                <li><i class="bi bi-check-lg text-lime me-2"></i>Casillero fijo privado y servicio de toallas</li>
+                                <li><i class="bi bi-check-lg text-lime me-2"></i>Estacionamiento subterráneo sin costo</li>
+                            </ul>
+                            <a href="#contacto" class="btn btn-outline-light-custom w-100 mt-auto" data-plan="Plan Élite 1-a-1 ($115/mes)">Solicitar Plan Élite</a>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección: Entrenadores Certificados -->
+        <section id="entrenadores" class="section-padding">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <span class="section-subtitle">Equipo Técnico</span>
+                    <h2 class="section-title">Entrenadores Certificados</h2>
+                    <div class="divider-accent mx-auto"></div>
+                    <p class="text-secondary mx-auto" style="max-width: 620px;">
+                        Profesionales en ciencias del deporte y preparación física presentes en sala durante toda la jornada de 07:00 a 23:00 hrs.
+                    </p>
+                </div>
+
+                <div class="row g-4">
+                    <!-- Coach 1 -->
+                    <div class="col-md-4">
+                        <article class="card-vanguard">
+                            <img src="https://images.unsplash.com/photo-1567013127542-490d757e51fc?auto=format&fit=crop&w=800&q=80" 
+                                 alt="Retrato de Martín Valdés, Director Técnico y Coach de Fuerza" 
+                                 class="coach-img">
+                            <div class="p-4">
+                                <span class="text-lime small text-uppercase fw-bold">Director Técnico • Fuerza</span>
+                                <h3 class="h4 text-white mt-1 mb-2">Martín Valdés</h3>
+                                <p class="text-secondary small mb-0">
+                                    Licenciado en Ciencias de la Actividad Física (NSCA-CSCS). Especialista en hipertrofia, fuerza máxima y readaptación de lesiones.
+                                </p>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- Coach 2 -->
+                    <div class="col-md-4">
+                        <article class="card-vanguard">
+                            <img src="https://images.unsplash.com/photo-1594381898411-846e7d193883?auto=format&fit=crop&w=800&q=80" 
+                                 alt="Retrato de Valeria Mendoza, Coach de Halterofilia y Preparación Física" 
+                                 class="coach-img">
+                            <div class="p-4">
+                                <span class="text-lime small text-uppercase fw-bold">Head Coach • Halterofilia</span>
+                                <h3 class="h4 text-white mt-1 mb-2">Valeria Mendoza</h3>
+                                <p class="text-secondary small mb-0">
+                                    Entrenadora certificada en levantamiento olímpico y biomecánica aplicada con 9 años de experiencia preparando atletas de alto rendimiento.
+                                </p>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- Coach 3 -->
+                    <div class="col-md-4">
+                        <article class="card-vanguard">
+                            <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=800&q=80" 
+                                 alt="Retrato de Diego Rojas, Especialista en Acondicionamiento y Composición Corporal" 
+                                 class="coach-img">
+                            <div class="p-4">
+                                <span class="text-lime small text-uppercase fw-bold">Especialista • Recomposición Corporal</span>
+                                <h3 class="h4 text-white mt-1 mb-2">Diego Rojas</h3>
+                                <p class="text-secondary small mb-0">
+                                    Preparador físico especializado en programación de entrenamiento de fuerza, resistencia cardiovascular y optimización metabólica.
+                                </p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección: Contacto Directo e Inscripciones -->
+        <section id="contacto" class="section-padding bg-dark-alt border-top border-secondary border-opacity-25">
+            <div class="container">
+                <div class="row g-5">
+                    <!-- Información de Ubicación y Contacto -->
+                    <div class="col-lg-5">
+                        <span class="section-subtitle">Admisiones e Inscripciones</span>
+                        <h2 class="section-title">Comienza tu Entrenamiento</h2>
+                        <div class="divider-accent"></div>
+                        <p class="text-secondary mb-4">
+                            Selecciona tu membresía o comunícate directamente con nuestro equipo de admisiones para gestionar tu inscripción y activar tu acceso inmediato.
+                        </p>
+
+                        <div class="d-flex flex-column gap-4 mt-4">
+                            <div class="d-flex align-items-start gap-3">
+                                <div class="p-2 bg-dark border border-secondary rounded text-lime">
+                                    <i class="bi bi-clock fs-4"></i>
+                                </div>
+                                <div>
+                                    <h4 class="h6 text-white mb-1">Horario General</h4>
+                                    <p class="text-secondary small mb-0">Lunes a Domingo: <strong class="text-white">07:00 a 23:00 hrs</strong><br>Atención presencial y telefónica continua.</p>
+                                </div>
+                            </div>
+
+                            <div class="d-flex align-items-start gap-3">
+                                <div class="p-2 bg-dark border border-secondary rounded text-lime">
+                                    <i class="bi bi-geo-alt fs-4"></i>
+                                </div>
+                                <div>
+                                    <h4 class="h6 text-white mb-1">Dirección Central</h4>
+                                    <p class="text-secondary small mb-0">Av. Libertador 1450, Nivel -1, Distrito Financiero.<br>Estacionamiento subterráneo disponible.</p>
+                                </div>
+                            </div>
+
+                            <div class="d-flex align-items-start gap-3">
+                                <div class="p-2 bg-dark border border-secondary rounded text-lime">
+                                    <i class="bi bi-telephone fs-4"></i>
+                                </div>
+                                <div>
+                                    <h4 class="h6 text-white mb-1">Contacto Directo</h4>
+                                    <p class="text-secondary small mb-0">Teléfono: +56 2 2890 4410<br>Correo: admisiones@vanguardgym.com</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Formulario de Inscripción -->
+                    <div class="col-lg-7">
+                        <div class="p-4 p-md-5 rounded border border-secondary border-opacity-50" style="background-color: var(--bg-card);">
+                            <h3 class="h4 text-white mb-4">Solicitud de Inscripción</h3>
+                            <form id="membershipForm" novalidate>
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label for="nombre" class="form-label small text-secondary">Nombre Completo *</label>
+                                        <input type="text" class="form-control form-control-vanguard" id="nombre" placeholder="Ej. Carlos Mendoza" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="telefono" class="form-label small text-secondary">Teléfono / WhatsApp *</label>
+                                        <input type="tel" class="form-control form-control-vanguard" id="telefono" placeholder="Ej. +56 9 8765 4321" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="email" class="form-label small text-secondary">Correo Electrónico *</label>
+                                        <input type="email" class="form-control form-control-vanguard" id="email" placeholder="nombre@ejemplo.com" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="planInteres" class="form-label small text-secondary">Membresía Seleccionada *</label>
+                                        <select class="form-select form-select-vanguard" id="planInteres">
+                                            <option value="Plan Sala Esencial ($39/mes)">Plan Sala Esencial ($39/mes)</option>
+                                            <option value="Plan Vanguard Pro ($59/mes)" selected>Plan Vanguard Pro ($59/mes)</option>
+                                            <option value="Plan Élite 1-a-1 ($115/mes)">Plan Élite 1-a-1 ($115/mes)</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-12">
+                                        <label for="mensaje" class="form-label small text-secondary">Consulta o Detalles de Inscripción (Opcional)</label>
+                                        <textarea class="form-control form-control-vanguard" id="mensaje" rows="3" placeholder="Indica tu fecha estimada de inicio o cualquier consulta sobre nuestras membresías..."></textarea>
+                                    </div>
+                                    <div class="col-12 mt-4">
+                                        <button type="submit" class="btn btn-accent w-100 py-3">Enviar Solicitud de Inscripción</button>
+                                    </div>
+                                </div>
+                            </form>
+
+                            <!-- Caja de Feedback Visual (Sin alert) -->
+                            <div id="formFeedback" class="mt-4 d-none" role="alert"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Pie de Página Semántico -->
+    <footer class="pt-5 pb-4">
+        <div class="container">
+            <div class="row g-4 pb-4 border-bottom border-secondary border-opacity-25">
+                <div class="col-lg-4">
+                    <a class="navbar-brand d-inline-block mb-3" href="#inicio">VANGUARD<span>GYM</span></a>
+                    <p class="small text-secondary pe-lg-4">
+                        Centro de entrenamiento físico de alto estándar. Comprometidos con la excelencia técnica, la seguridad biomecánica y el progreso real de cada miembro.
+                    </p>
+                    <div class="d-flex gap-3 mt-3">
+                        <a href="#inicio" class="footer-link fs-5" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                        <a href="#inicio" class="footer-link fs-5" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+                        <a href="#inicio" class="footer-link fs-5" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-sm-6 col-lg-2">
+                    <h5 class="h6 text-white mb-3">Navegación</h5>
+                    <ul class="list-unstyled small d-flex flex-column gap-2">
+                        <li><a href="#nosotros" class="footer-link">Instalaciones</a></li>
+                        <li><a href="#equipamiento" class="footer-link">Equipamiento</a></li>
+                        <li><a href="#horario" class="footer-link">Horario</a></li>
+                        <li><a href="#planes" class="footer-link">Membresías</a></li>
+                        <li><a href="#entrenadores" class="footer-link">Staff Técnico</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-sm-6 col-lg-3">
+                    <h5 class="h6 text-white mb-3">Horario General</h5>
+                    <ul class="list-unstyled small d-flex flex-column gap-2">
+                        <li class="text-white fw-semibold"><i class="bi bi-clock text-lime me-2"></i>Lunes a Domingo: 07:00 - 23:00 hrs</li>
+                        <li class="text-secondary mt-1">Atención continua durante todo el año.</li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3">
+                    <h5 class="h6 text-white mb-3">Ubicación</h5>
+                    <p class="small text-secondary mb-2">
+                        Av. Libertador 1450, Nivel -1<br>
+                        Distrito Financiero
+                    </p>
+                    <p class="small text-secondary mb-0">
+                        <strong class="text-white">Tel:</strong> +56 2 2890 4410<br>
+                        <strong class="text-white">Email:</strong> admisiones@vanguardgym.com
+                    </p>
+                </div>
+            </div>
+
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-center pt-4 small text-secondary">
+                <div>&copy; <span id="currentYear"></span> VANGUARD GYM. Todos los derechos reservados.</div>
+                <div class="mt-2 mt-md-0">
+                    <a href="#inicio" class="footer-link me-3">Reglamento Interno</a>
+                    <a href="#inicio" class="footer-link">Política de Privacidad</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5.3 JS Bundle CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+    <!-- Lógica Interactiva -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Año actual en el footer
+            document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+            // 2. Preselección automática de plan al hacer clic en botones de membresía
+            const planButtons = document.querySelectorAll('[data-plan]');
+            const planSelect = document.getElementById('planInteres');
+            planButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const selectedPlan = btn.getAttribute('data-plan');
+                    if (planSelect && selectedPlan) {
+                        planSelect.value = selectedPlan;
+                    }
+                });
+            });
+
+            // 3. Validación y envío del formulario de inscripción
+            const membershipForm = document.getElementById('membershipForm');
+            const formFeedback = document.getElementById('formFeedback');
+
+            if (membershipForm) {
+                membershipForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+
+                    const nombre = document.getElementById('nombre').value.trim();
+                    const telefono = document.getElementById('telefono').value.trim();
+                    const email = document.getElementById('email').value.trim();
+                    const plan = document.getElementById('planInteres').value;
+
+                    formFeedback.classList.remove('d-none', 'alert-danger', 'alert-success');
+
+                    if (!nombre || !telefono || !email || !email.includes('@')) {
+                        formFeedback.classList.add('alert', 'alert-danger');
+                        formFeedback.innerHTML = '<i class="bi bi-exclamation-triangle-fill me-2"></i>Por favor, completa correctamente tu nombre, teléfono y correo electrónico.';
+                        return;
+                    }
+
+                    formFeedback.classList.add('alert', 'alert-success');
+                    formFeedback.innerHTML = `
+                        <div class="d-flex align-items-start gap-2">
+                            <i class="bi bi-check-circle-fill fs-5 mt-1"></i>
+                            <div>
+                                <strong>¡Solicitud de inscripción recibida, ${nombre}!</strong><br>
+                                Hemos registrado tu interés en <em>${plan}</em>. Un ejecutivo de admisiones se comunicará contigo dentro de nuestro horario de atención (Lunes a Domingo de 07:00 a 23:00 hrs) para finalizar tu alta.
+                            </div>
+                        </div>
+                    `;
+                    membershipForm.reset();
+                });
+            }
+
+            // 4. Cerrar menú móvil automáticamente al hacer clic en un enlace
+            const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
+            const navbarCollapse = document.getElementById('navbarNav');
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    if (navbarCollapse.classList.contains('show')) {
+                        const bsCollapse = bootstrap.Collapse.getInstance(navbarCollapse);
+                        if (bsCollapse) bsCollapse.hide();
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
